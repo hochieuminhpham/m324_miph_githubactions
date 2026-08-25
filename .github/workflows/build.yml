@@ -1,0 +1,34 @@
+name: React CI Pipeline
+
+# Erwartetes Ergebnis Aufgabe 1: Ausführung nach jedem Push auf den main-Branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Aufgabe 1: Code auschecken mit actions/checkout@v2
+      - name: Checkout Code
+        uses: actions/checkout@v2
+
+      # Setup Node.js (Best practice for npm environments)
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # Aufgabe 1: Abhängigkeiten installieren
+      - name: Install Dependencies
+        run: npm install
+
+      # Aufgabe 1: Projekt bauen
+      - name: Build Project
+        run: npm run build
+
+      # Aufgabe 2: Build Ereignisse überprüfen
+      - name: Check Build Directory
+        run: ls -la build
