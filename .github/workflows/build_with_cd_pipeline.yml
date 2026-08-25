@@ -1,0 +1,49 @@
+name: build_with_cd_pipeline.yml
+
+# Erweiterung: Nur Veränderungen auf dem main / master branch triggern den Push
+on:
+  push:
+    branches:
+      - build_with_cd_pipeline
+
+jobs:
+  build-test-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Code auschecken
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      # Node.js aufsetzen für Build & Test
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # Abhängigkeiten installieren
+      - name: Install Dependencies
+        run: npm install
+
+      # Projekt automatisiert testen
+      - name: Run Tests
+        run: npm test -- --watchAll=false --passWithNoTests
+
+      # Projekt automatisiert builden
+      - name: Build React App
+        run: npm run build
+
+      # Login bei Docker Hub (geschützt durch Secrets)
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Image builden und auf Docker Hub abspeichern
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/m346-react-app:latest
