@@ -9,7 +9,7 @@ function App() {
         <Col>
             <h1>Architecture Ref. Card 2</h1>
             <div className="message">
-              react app ... up and running and made by minh with pipeline
+              react app ... up and running and made by minh with pipeline 2.0
             </div>
         </Col>
         <Row>
